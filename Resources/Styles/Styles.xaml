@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ETIQUETAS Y TEXTOS GENERALES -->
+    <Style TargetType="Label">
+        <Setter Property="FontFamily" Value="Nunito"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="TextColor" Value="{StaticResource MarronCalido}"/>
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+    </Style>
+
+    <!-- TITULOS -->
+    <Style x:Key="TituloPrincipal" TargetType="Label">
+        <Setter Property="FontFamily" Value="Playfair"/>
+        <Setter Property="FontSize" Value="27"/>
+        <Setter Property="TextColor" Value="{StaticResource VinoPrincipal}"/>
+        <Setter Property="HorizontalTextAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="TituloSeccion" TargetType="Label">
+        <Setter Property="FontFamily" Value="PlayfairBold"/>
+        <Setter Property="FontSize" Value="19"/>
+        <Setter Property="TextColor" Value="{StaticResource VinoPrincipal}"/>
+    </Style>
+
+    <!-- TEXTOS SECUNDARIOS -->
+    <Style x:Key="TextoSecundario" TargetType="Label">
+        <Setter Property="FontFamily" Value="Nunito"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="TextColor" Value="{StaticResource TextoSuave}"/>
+    </Style>
+
+    <!-- BOTON PRINCIPAL -->
+    <Style TargetType="Button">
+        <Setter Property="FontFamily" Value="NunitoBold"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="TextColor" Value="{StaticResource Blanco}"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource VinoPrincipal}"/>
+        <Setter Property="CornerRadius" Value="16"/>
+        <Setter Property="BorderWidth" Value="0"/>
+        <Setter Property="Padding" Value="18,14"/>
+        <Setter Property="MinimumHeightRequest" Value="52"/>
+    </Style>
+
+    <!-- BOTON SECUNDARIO -->
+    <Style x:Key="BotonSecundario" TargetType="Button">
+        <Setter Property="FontFamily" Value="NunitoBold"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="TextColor" Value="{StaticResource VerdeHoja}"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource CremaSuave}"/>
+        <Setter Property="CornerRadius" Value="16"/>
+        <Setter Property="BorderWidth" Value="1"/>
+        <Setter Property="BorderColor" Value="{StaticResource BordeSuave}"/>
+        <Setter Property="Padding" Value="16,13"/>
+    </Style>
+
+    <!-- CAMPOS DE TEXTO -->
+    <Style TargetType="Entry">
+        <Setter Property="FontFamily" Value="Nunito"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="TextColor" Value="{StaticResource MarronCalido}"/>
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextoSuave}"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource CremaTarjeta}"/>
+        <Setter Property="MinimumHeightRequest" Value="52"/>
+    </Style>
+
+    <!-- EDITORES -->
+    <Style TargetType="Editor">
+        <Setter Property="FontFamily" Value="Nunito"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="TextColor" Value="{StaticResource MarronCalido}"/>
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextoSuave}"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource CremaTarjeta}"/>
+    </Style>
+
+    <!-- SELECTORES -->
+    <Style TargetType="Picker">
+        <Setter Property="FontFamily" Value="Nunito"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="TextColor" Value="{StaticResource MarronCalido}"/>
+        <Setter Property="TitleColor" Value="{StaticResource TextoSuave}"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource CremaTarjeta}"/>
+        <Setter Property="MinimumHeightRequest" Value="52"/>
+    </Style>
+
+    <!-- SELECTOR DE FECHA -->
+    <Style TargetType="DatePicker">
+        <Setter Property="FontFamily" Value="Nunito"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="TextColor" Value="{StaticResource MarronCalido}"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource CremaTarjeta}"/>
+        <Setter Property="MinimumHeightRequest" Value="52"/>
+    </Style>
+
+    <!-- TARJETAS Y CONTENEDORES -->
+    <Style TargetType="Border">
+        <Setter Property="Stroke" Value="{StaticResource BordeSuave}"/>
+        <Setter Property="StrokeThickness" Value="1"/>
+        <Setter Property="StrokeShape" Value="RoundRectangle 18"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource CremaTarjeta}"/>
+    </Style>
+
+    <!-- PAGINAS -->
+    <Style TargetType="Page" ApplyToDerivedTypes="True">
+        <Setter Property="BackgroundColor" Value="{StaticResource CremaArtesanal}"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+
+</ResourceDictionary>

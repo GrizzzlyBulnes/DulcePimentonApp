@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8" ?>
+    <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DulcePimentonApp.Views.CatalogoPage"
+             Title="Catálogo"
+             BackgroundColor="{StaticResource CremaArtesanal}">
+
+        <ScrollView>
+            <VerticalStackLayout Padding="20,18,20,30"
+                             Spacing="20">
+
+                <!-- LOGO Y FRASE -->
+                <VerticalStackLayout Spacing="8"
+                                 HorizontalOptions="Center">
+
+                <Image Source="logo_dulce_pimenton2_circle.png"
+                       HeightRequest="112"
+                       WidthRequest="180"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"/>
+
+                    <Label Text="UN SABOR HECHO CON CARIÑO"
+                       FontFamily="NunitoBold"
+                       FontSize="10"
+                       CharacterSpacing="2"
+                       TextColor="{StaticResource VinoPrincipal}"
+                       HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- IMAGEN DEL PRODUCTO -->
+                <Border BackgroundColor="{StaticResource CremaTarjeta}"
+                    Stroke="{StaticResource BordeSuave}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="8">
+
+                    <Image Source="etiqueta_dulce_pimenton.jpg"
+                       HeightRequest="230"
+                       Aspect="AspectFit"/>
+                </Border>
+
+                <!-- PRESENTACIÓN -->
+                <VerticalStackLayout Spacing="5">
+
+                    <Label Text="NUESTRO PRODUCTO"
+                       FontFamily="NunitoBold"
+                       FontSize="12"
+                       CharacterSpacing="1.5"
+                       TextColor="{StaticResource VerdeHoja}"
+                       HorizontalTextAlignment="Center"/>
+
+                    <Label Text="Dulce Pimentón"
+                       FontFamily="PlayfairBold"
+                       FontSize="30"
+                       TextColor="{StaticResource VinoPrincipal}"
+                       HorizontalTextAlignment="Center"/>
+
+                    <Label Text="La mermelada que engaña pero endulza tu corazón"
+                       FontFamily="Playfair"
+                       FontSize="15"
+                       FontAttributes="Italic"
+                       TextColor="{StaticResource TextoSuave}"
+                       HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- INFORMACIÓN DEL PRODUCTO -->
+                <Border BackgroundColor="{StaticResource CremaTarjeta}"
+                    Stroke="{StaticResource BordeSuave}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="20">
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <!-- NOMBRE Y PRECIO -->
+                        <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="8">
+
+                            <VerticalStackLayout Grid.Column="0"
+                                             Spacing="3"
+                                             VerticalOptions="Center">
+
+                                <Label Text="Dulce Pimentón"
+                                   FontFamily="PlayfairBold"
+                                   FontSize="21"
+                                   TextColor="{StaticResource VinoPrincipal}"/>
+
+                                <Label Text="Código DP-001"
+                                   FontFamily="Nunito"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextoSuave}"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                             Spacing="0"
+                                             VerticalOptions="Center"
+                                             HorizontalOptions="End">
+
+                                <Label Text="PRECIO"
+                                   FontFamily="NunitoBold"
+                                   FontSize="10"
+                                   CharacterSpacing="1"
+                                   TextColor="{StaticResource TextoSuave}"
+                                   HorizontalTextAlignment="End"/>
+
+                                <Label Text="L 30.00"
+                                   FontFamily="PlayfairBold"
+                                   FontSize="22"
+                                   TextColor="{StaticResource VinoPrincipal}"
+                                   HorizontalTextAlignment="End"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                             Color="{StaticResource BordeSuave}"/>
+
+                        <!-- DESCRIPCIÓN -->
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label Text="Una combinación especial"
+                               FontFamily="NunitoBold"
+                               FontSize="14"
+                               TextColor="{StaticResource VinoPrincipal}"/>
+
+                            <Label Text="Disfruta de nuestra mermelada artesanal de pimentón rojo, acompañada de queso crema y un paquete individual de galletas saladas."
+                               FontFamily="Nunito"
+                               FontSize="14"
+                               LineHeight="1.3"
+                               TextColor="{StaticResource TextoSuave}"/>
+                        </VerticalStackLayout>
+
+                        <!-- CONTENIDO DEL PRODUCTO -->
+                        <Border BackgroundColor="{StaticResource RosaEtiqueta}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="13">
+
+                            <VerticalStackLayout Spacing="5">
+
+                                <Label Text="¿QUÉ INCLUYE?"
+                                   FontFamily="NunitoBold"
+                                   FontSize="11"
+                                   CharacterSpacing="1"
+                                   TextColor="{StaticResource VinoPrincipal}"/>
+
+                                <Label Text="• Mermelada artesanal de pimentón rojo&#10;• Queso crema&#10;• 1 paquete individual de galletas saladas"
+                                   FontFamily="Nunito"
+                                   FontSize="13"
+                                   LineHeight="1.3"
+                                   TextColor="{StaticResource MarronCalido}"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- INGREDIENTES -->
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label Text="Ingredientes"
+                               FontFamily="NunitoBold"
+                               FontSize="14"
+                               TextColor="{StaticResource VinoPrincipal}"/>
+
+                            <Label Text="Pimentón rojo fresco, azúcar, vinagre blanco, agua purificada y chile en hojuelas. Sin conservantes artificiales."
+                               FontFamily="Nunito"
+                               FontSize="13"
+                               LineHeight="1.3"
+                               TextColor="{StaticResource TextoSuave}"/>
+                        </VerticalStackLayout>
+
+                        <!-- CONSERVACIÓN Y ALÉRGENOS -->
+                        <Border BackgroundColor="{StaticResource CremaSuave}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="13">
+
+                            <VerticalStackLayout Spacing="5">
+
+                                <Label Text="Conservación y alérgenos"
+                                   FontFamily="NunitoBold"
+                                   FontSize="13"
+                                   TextColor="{StaticResource VerdeHoja}"/>
+
+                                <Label Text="Mantener refrigerado a 4 °C. Vida útil de 15 días. Contiene lácteos y trigo."
+                                   FontFamily="Nunito"
+                                   FontSize="13"
+                                   LineHeight="1.3"
+                                   TextColor="{StaticResource MarronCalido}"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- FRASE FINAL -->
+                <Label Text="Un pequeño gusto para disfrutar y compartir."
+                   FontFamily="Playfair"
+                   FontSize="15"
+                   FontAttributes="Italic"
+                   TextColor="{StaticResource VinoPrincipal}"
+                   HorizontalTextAlignment="Center"/>
+
+                <!-- ACCIONES -->
+                <VerticalStackLayout Spacing="11">
+
+                    <Button Text="¡Quiero encargarlo!"
+                        FontFamily="NunitoBold"
+                        FontSize="16"
+                        BackgroundColor="{StaticResource VinoPrincipal}"
+                        TextColor="{StaticResource Blanco}"
+                        CornerRadius="16"
+                        HeightRequest="56"
+                        Clicked="OnIrAPedidoClicked"/>
+
+                    <Button Text="Visitar página oficial del producto"
+                        Style="{StaticResource BotonSecundario}"
+                        HeightRequest="52"
+                        Clicked="OnPaginaOficialClicked"/>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage>

@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:DulcePimentonApp.Models"
+             x:Class="DulcePimentonApp.Views.HistorialPedidosPage"
+             Title="Historial"
+             BackgroundColor="{StaticResource CremaArtesanal}">
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="20,18,20,20"
+          RowSpacing="15">
+
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="6">
+
+            <Label Text="TUS COMPRAS"
+                   FontFamily="NunitoBold"
+                   FontSize="10"
+                   CharacterSpacing="1.7"
+                   TextColor="{StaticResource VerdeHoja}"/>
+
+            <Label Text="Historial de pedidos"
+                   FontFamily="PlayfairBold"
+                   FontSize="27"
+                   TextColor="{StaticResource VinoPrincipal}"/>
+
+            <Label Text="Aquí aparecen los pedidos que has realizado desde este dispositivo."
+                   FontFamily="Nunito"
+                   FontSize="13"
+                   LineHeight="1.3"
+                   TextColor="{StaticResource TextoSuave}"/>
+
+            <Border BackgroundColor="{StaticResource CremaSuave}"
+                    Stroke="{StaticResource BordeSuave}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="12,9">
+
+                <HorizontalStackLayout Spacing="8"
+                                       VerticalOptions="Center">
+
+                    <Label Text="✦"
+                           FontSize="16"
+                           TextColor="{StaticResource RojoPimenton}"
+                           VerticalOptions="Center"/>
+
+                    <Label Text="Aquí puedes consultar los detalles y el estado de tus pedidos."
+                           FontFamily="Nunito"
+                           FontSize="11"
+                           TextColor="{StaticResource MarronCalido}"
+                           VerticalOptions="Center"/>
+
+                </HorizontalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        x:Name="ListaPedidos"
+                        VerticalScrollBarVisibility="Never">
+
+            <CollectionView.EmptyView>
+
+                <Grid Padding="12">
+
+                    <Border BackgroundColor="{StaticResource CremaTarjeta}"
+                            Stroke="{StaticResource BordeSuave}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 22"
+                            Padding="22"
+                            VerticalOptions="Center">
+
+                        <VerticalStackLayout Spacing="13"
+                                             HorizontalOptions="Center"
+                                             VerticalOptions="Center">
+
+                            <Border BackgroundColor="{StaticResource RosaEtiqueta}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 35"
+                                    WidthRequest="75"
+                                    HeightRequest="75"
+                                    Padding="0">
+
+                                <Label Text="♡"
+                                       FontSize="43"
+                                       TextColor="{StaticResource VinoPrincipal}"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalTextAlignment="Center"/>
+                            </Border>
+
+                            <Label Text="Todavía no hay pedidos"
+                                   FontFamily="PlayfairBold"
+                                   FontSize="20"
+                                   TextColor="{StaticResource VinoPrincipal}"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="Cuando realices un encargo, aparecerá aquí para que puedas consultar sus detalles."
+                                   FontFamily="Nunito"
+                                   FontSize="13"
+                                   LineHeight="1.4"
+                                   TextColor="{StaticResource TextoSuave}"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="¡Tu primer Dulce Pimentón te espera!"
+                                   FontFamily="Playfair"
+                                   FontAttributes="Italic"
+                                   FontSize="14"
+                                   TextColor="{StaticResource VerdeHoja}"
+                                   HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:Pedido">
+
+                    <Border BackgroundColor="{StaticResource CremaTarjeta}"
+                            Stroke="{StaticResource BordeSuave}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 19"
+                            Padding="16"
+                            Margin="0,0,0,13">
+
+                        <VerticalStackLayout Spacing="11">
+
+                            <Grid ColumnDefinitions="*,Auto"
+                                  ColumnSpacing="8">
+
+                                <VerticalStackLayout Grid.Column="0"
+                                                     Spacing="3">
+
+                                    <Label Text="CÓDIGO DE PEDIDO"
+                                           FontFamily="NunitoBold"
+                                           FontSize="9"
+                                           CharacterSpacing="1.2"
+                                           TextColor="{StaticResource TextoSuave}"/>
+
+                                    <Label Text="{Binding CodigoOrden}"
+                                           FontFamily="PlayfairBold"
+                                           FontSize="19"
+                                           TextColor="{StaticResource VinoPrincipal}"/>
+                                </VerticalStackLayout>
+
+                                <Border Grid.Column="1"
+                                        BackgroundColor="{StaticResource RosaEtiqueta}"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="10,7"
+                                        VerticalOptions="Center">
+
+                                    <Label Text="DULCE PIMENTÓN"
+                                           FontFamily="NunitoBold"
+                                           FontSize="9"
+                                           CharacterSpacing="0.5"
+                                           TextColor="{StaticResource VinoOscuro}"/>
+                                </Border>
+                            </Grid>
+
+                            <BoxView HeightRequest="1"
+                                     Color="{StaticResource BordeSuave}"/>
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <Label Text="DETALLES DEL ENCARGO"
+                                       FontFamily="NunitoBold"
+                                       FontSize="10"
+                                       CharacterSpacing="1"
+                                       TextColor="{StaticResource VerdeHoja}"/>
+
+                                <Label Text="{Binding ResumenCliente}"
+                                       FontFamily="Nunito"
+                                       FontSize="13"
+                                       LineHeight="1.3"
+                                       TextColor="{StaticResource MarronCalido}"/>
+                            </VerticalStackLayout>
+
+                            <Border BackgroundColor="{StaticResource CremaSuave}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="12">
+
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <Label Grid.Column="0"
+                                           Text="Total del pedido"
+                                           FontFamily="NunitoBold"
+                                           FontSize="13"
+                                           TextColor="{StaticResource VerdeHoja}"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Grid.Column="1"
+                                           Text="{Binding ResumenTotal}"
+                                           FontFamily="NunitoBold"
+                                           FontSize="15"
+                                           TextColor="{StaticResource VerdeHoja}"
+                                           VerticalOptions="Center"
+                                           HorizontalTextAlignment="End"/>
+                                </Grid>
+                            </Border>
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <Label Text="Estado del pedido"
+                                       FontFamily="NunitoBold"
+                                       FontSize="11"
+                                       TextColor="{StaticResource TextoSuave}"/>
+
+                                <Label Text="{Binding EstadoResumen}"
+                                       FontFamily="NunitoBold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource MarronCalido}"/>
+                            </VerticalStackLayout>
+
+                            <Button Text="Cancelar pedido"
+                                    IsVisible="{Binding PuedeCancelarse}"
+                                    CommandParameter="{Binding CodigoOrden}"
+                                    HorizontalOptions="End"
+                                    BackgroundColor="{StaticResource RosaEtiqueta}"
+                                    TextColor="{StaticResource VinoPrincipal}"
+                                    BorderColor="{StaticResource BordeSuave}"
+                                    BorderWidth="1"
+                                    FontFamily="NunitoBold"
+                                    FontSize="12"
+                                    CornerRadius="12"
+                                    Padding="15,9"
+                                    HeightRequest="43"
+                                    Clicked="OnCancelarPedidoClicked"/>
+
+                            <Button Text="Ver código y token privado"
+                                    IsVisible="{Binding Sincronizado}"
+                                    CommandParameter="{Binding CodigoOrden}"
+                                    HorizontalOptions="End"
+                                    BackgroundColor="{StaticResource CremaSuave}"
+                                    TextColor="{StaticResource VerdeHoja}"
+                                    BorderColor="{StaticResource BordeSuave}"
+                                    BorderWidth="1"
+                                    FontFamily="NunitoBold"
+                                    FontSize="12"
+                                    CornerRadius="12"
+                                    Padding="15,9"
+                                    HeightRequest="43"
+                                    Clicked="OnMostrarCredencialesClicked"/>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <VerticalStackLayout Grid.Row="2"
+                             Spacing="5">
+
+            <Button Text="Limpiar historial"
+                    FontFamily="NunitoBold"
+                    FontSize="14"
+                    BackgroundColor="{StaticResource VinoOscuro}"
+                    TextColor="{StaticResource CremaTarjeta}"
+                    CornerRadius="15"
+                    HeightRequest="51"
+                    Clicked="OnLimpiarClicked"/>
+
+            <Label Text="Gracias por formar parte de Dulce Pimentón."
+                   FontFamily="Playfair"
+                   FontAttributes="Italic"
+                   FontSize="12"
+                   TextColor="{StaticResource VerdeHoja}"
+                   HorizontalTextAlignment="Center"/>
+
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>
