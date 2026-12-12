@@ -7,7 +7,6 @@ namespace DulcePimentonApp
         public AppShell()
         {
             InitializeComponent();
-            Routing.RegisterRoute(nameof(PedidoPage), typeof(PedidoPage));
         }
 
         protected override async void OnAppearing()
